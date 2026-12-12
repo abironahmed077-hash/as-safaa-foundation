@@ -1,0 +1,927 @@
+<!doctype html>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>আস-সাফা ফাউন্ডেশন</title>
+<meta name="claude:search" content="Website of AS-SAFAA Foundation, a non-profit Bangladeshi organisation in Rangpur working on education, dawah, culture and human welfare. Visitors see event photos, read about the foundation, follow its social pages, watch videos, donate through bKash or Nagad, and find contact details. Light dark-green and white design, mobile friendly, Bangla language.">
+<style>
+/* Layout: compact on phones. Hero slideshow, donate reminder popup, services, donate box, events with captions, social links, video, gallery, about, footer. */
+:root {
+  --bg: #f3f6f4;
+  --surface: #ffffff;
+  --fg: #17201b;
+  --muted: #5a6860;
+  --green: #2f6b50;
+  --on-green: #ffffff;
+  --line: #d3ddd6;
+  --soft: #e7f0ea;
+  --hero-bg: #2f6b50;
+  --hero-fg: #ffffff;
+  --hero-muted: #dcebe2;
+  --tile-a: #cfe2d7;
+  --tile-b: #b3d1bf;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1512;
+    --surface: #18221d;
+    --fg: #eef4f0;
+    --muted: #9db2a5;
+    --green: #5f9e80;
+    --on-green: #0b1510;
+    --line: #2a3832;
+    --soft: #1d2a23;
+    --hero-bg: #24513d;
+    --hero-fg: #ffffff;
+    --hero-muted: #cfe3d7;
+    --tile-a: #1e2c25;
+    --tile-b: #28392f;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1512;
+  --surface: #18221d;
+  --fg: #eef4f0;
+  --muted: #9db2a5;
+  --green: #5f9e80;
+  --on-green: #0b1510;
+  --line: #2a3832;
+  --soft: #1d2a23;
+  --hero-bg: #24513d;
+  --hero-fg: #ffffff;
+  --hero-muted: #cfe3d7;
+  --tile-a: #1e2c25;
+  --tile-b: #28392f;
+  color-scheme: dark;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-bottom: 24px;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  z-index: 10;
+  background: var(--hero-bg);
+}
+h1, h2, h3 { text-wrap: balance; line-height: 1.3; margin: 0; }
+h2 { font-size: 1.15rem; font-weight: 700; margin-bottom: 10px; }
+p { margin: 0; max-width: 65ch; }
+img { max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.wrap { max-width: 600px; margin: 0 auto; }
+section { padding: 22px 0 0; }
+
+/* Header */
+header.top {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 5;
+  background: var(--hero-bg);
+  color: var(--hero-fg);
+}
+header.top .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 8px;
+  min-width: 0;
+}
+.logo { display: flex; align-items: center; gap: 8px; min-width: 0; text-decoration: none; }
+.logo svg { flex: none; width: 30px; height: 30px; }
+.logo-text { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.logo-text b { font-size: 0.85rem; letter-spacing: 0.03em; }
+.logo-text span { font-size: 0.72rem; color: var(--hero-muted); }
+
+/* Hero */
+.hero { background: var(--hero-bg); color: var(--hero-fg); padding-block: 12px 16px; }
+.hero .wrap { display: flex; flex-direction: column; gap: 10px; }
+.slideshow {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--hero-bg);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  touch-action: pan-y;
+}
+.hero-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 40px 12px 12px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.6));
+  text-align: center;
+  pointer-events: none;
+}
+.hero-overlay h1 { font-size: 1.25rem; font-weight: 700; color: #fff; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); }
+.hero-overlay .slogan { margin: 4px auto 0; font-size: 0.8rem; color: #f2f7f3; }
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateX(40px) scale(0.96);
+  transition: opacity 0.9s ease, transform 1s cubic-bezier(0.2, 0.7, 0.2, 1);
+  z-index: 0;
+  pointer-events: none;
+}
+.slide.on { opacity: 1; transform: none; z-index: 2; pointer-events: auto; }
+.slide.prev { opacity: 0.45; transform: translateX(-20px) scale(0.92); z-index: 1; }
+.slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slide-bg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--tile-a), var(--tile-b));
+  color: var(--muted);
+  font-weight: 600;
+}
+.dots { display: flex; gap: 6px; justify-content: center; }
+.dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  cursor: pointer;
+  transition: width 0.4s ease, background 0.4s ease;
+}
+.dot[aria-current="true"] { width: 20px; border-radius: 5px; background: #ffffff; }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+  border: 0;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-green { background: var(--green); color: var(--on-green); }
+.btn-pulse { animation: ring 2.4s ease-out infinite; }
+.copy {
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-height: 38px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  cursor: pointer;
+}
+.copy-status { font-size: 0.78rem; color: var(--green); min-height: 1.1em; }
+
+/* Donate reminder popup (shows once per visit) */
+.pop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.5);
+}
+.pop-box {
+  width: 100%;
+  max-width: 360px;
+  max-height: 90vh;
+  overflow: auto;
+  background: var(--surface);
+  color: var(--fg);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pop-head { display: flex; align-items: center; justify-content: space-between; }
+.pop-head b { font-size: 0.9rem; color: var(--green); }
+.x {
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--soft);
+  color: var(--fg);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.pop-box h3 { font-size: 1rem; }
+.hadith {
+  background: var(--soft);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 0.84rem;
+  color: var(--fg);
+}
+.hadith span { display: block; margin-top: 4px; font-size: 0.75rem; color: var(--muted); }
+.lab { font-size: 0.85rem; font-weight: 600; }
+.chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.chip {
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--green); color: var(--on-green); border-color: var(--green); }
+.pay-box { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.pop-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+.pop-actions .btn { flex: 1 1 auto; min-height: 38px; font-size: 0.8rem; padding: 6px 10px; }
+.link {
+  align-self: center;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.85rem;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 36px;
+}
+
+/* Note text and numbers */
+.num {
+  font-variant-numeric: tabular-nums;
+  font-size: 1rem;
+  font-weight: 700;
+  word-break: break-all;
+  user-select: all;
+}
+.note { font-size: 0.8rem; color: var(--muted); }
+
+/* Services: three small cards */
+.services { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.service {
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 12px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+  font-size: 0.8rem;
+  font-weight: 700;
+  min-width: 0;
+}
+.service svg { width: 26px; height: 26px; }
+.service small { font-weight: 400; font-size: 0.72rem; color: var(--muted); line-height: 1.4; }
+
+/* Donate */
+.dua {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 0.84rem;
+}
+.dua p + p { margin-top: 6px; }
+.dua .src { font-size: 0.75rem; color: var(--muted); }
+.donate-box {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+.donate-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.pay-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 7px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.pay-bkash { background: #d12053; }
+.pay-nagad { background: #f7941d; color: #1a1a1a; }
+
+/* Events: picture with a short caption under it */
+.events { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+.event { margin: 0; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tile {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  max-width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: linear-gradient(135deg, var(--tile-a), var(--tile-b));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+  transition: transform 0.25s ease;
+}
+.tile:hover { transform: scale(1.03); }
+.event figcaption { font-size: 0.82rem; font-weight: 700; line-height: 1.35; }
+.event figcaption small { display: block; font-size: 0.72rem; font-weight: 400; color: var(--muted); }
+
+/* Social */
+.social { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.soc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 84px;
+  padding: 10px 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+  text-align: center;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.soc:hover { transform: translateY(-2px); border-color: var(--green); }
+.soc-main { font-size: 0.85rem; font-weight: 700; text-decoration: none; }
+.soc-main::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.soc-app {
+  position: relative;
+  z-index: 1;
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-decoration: underline;
+}
+.ico { display: block; width: 26px; height: 26px; }
+
+/* Video */
+.video {
+  position: relative;
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  text-decoration: none;
+  background: var(--surface);
+}
+.video-thumb {
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(135deg, var(--green), #173d2b);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.play {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.play::after {
+  content: "";
+  margin-left: 4px;
+  border-left: 14px solid #173d2b;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+}
+.video-text { padding: 10px 12px; font-size: 0.85rem; font-weight: 700; }
+.video-text small { display: block; font-weight: 400; font-size: 0.75rem; color: var(--muted); }
+
+/* Gallery folder */
+.folder {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.folder-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: space-between; }
+.folder-head h2 { margin: 0; font-size: 0.95rem; }
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.gallery-empty { color: var(--muted); font-size: 0.8rem; }
+
+/* About */
+.about p + p { margin-top: 8px; font-size: 0.84rem; }
+.about p { font-size: 0.84rem; }
+
+/* Footer */
+footer.contact { margin-top: 28px; padding-block: 20px; border-top: 1px solid var(--line); }
+.foot-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.foot-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; font-size: 0.8rem; }
+.foot-col h3 { font-size: 0.85rem; }
+.foot-col a { text-decoration: none; color: var(--muted); }
+.label { font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+@media (min-width: 640px) {
+  body { font-size: 15px; }
+  .wrap { max-width: none; padding-inline: 24px; }
+  .slideshow { aspect-ratio: auto; height: min(70vh, 620px); }
+  .hero-overlay { padding: 80px 24px 24px; }
+  h2 { font-size: 1.4rem; }
+  .hero-overlay h1 { font-size: 2.2rem; }
+  .hero-overlay .slogan { font-size: 1rem; }
+  .hero { padding-block: 24px 28px; }
+  .services { gap: 12px; }
+  .service { padding: 18px 12px; font-size: 0.95rem; }
+  .service svg { width: 34px; height: 34px; }
+  .service small { font-size: 0.85rem; }
+  .donate-box { grid-template-columns: 1fr 1fr; padding: 16px; }
+  .donate-card { padding: 16px; }
+  .events { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .social { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .soc { min-height: 110px; }
+  .soc-main { font-size: 0.95rem; }
+  .ico { width: 34px; height: 34px; }
+  .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .foot-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .foot-col { font-size: 0.9rem; }
+  .about p, .about p + p { font-size: 1rem; }
+}
+
+/* Motion */
+@keyframes hero-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(95, 158, 128, 0.45); } 70%, 100% { box-shadow: 0 0 0 10px rgba(95, 158, 128, 0); } }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+.hero-in { animation: hero-in 0.9s ease-out both; }
+.mark { animation: breathe 5s ease-in-out infinite; transform-origin: center; }
+@supports (animation-timeline: view()) {
+  .reveal { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% entry 35%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="আস-সাফা ফাউন্ডেশন হোম">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <circle cx="20" cy="20" r="19" fill="#8fc1a6"/>
+        <path d="M20 8 L26 20 L20 32 L14 20 Z" fill="#173d2b"/>
+        <circle cx="20" cy="20" r="3.2" fill="#ffffff"/>
+      </svg>
+      <span class="logo-text">
+        <b>AS-SAFAA FOUNDATION</b>
+        <span>আস-সাফা ফাউন্ডেশন</span>
+      </span>
+    </a>
+    <a class="btn btn-green" href="#donate" style="min-height:34px;padding:6px 12px;font-size:0.82rem">দান করুন</a>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-in">
+      <div class="slideshow" id="heroSlides" role="region" aria-roledescription="carousel" aria-label="ইভেন্টের ছবি">
+        <div class="hero-overlay">
+          <h1>আস-সাফা ফাউন্ডেশন</h1>
+          <p class="slogan">সুন্নাহর আলোয় আগামীর পথ চলা</p>
+        </div>
+      </div>
+      <div class="dots" id="heroDots"></div>
+    </div>
+  </div>
+</div>
+
+<section id="services" class="reveal">
+  <div class="wrap">
+    <h2>আমাদের কার্যক্রম</h2>
+    <div class="services">
+      <div class="service">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2f6b50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z"/><path d="M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/></svg>
+        শিক্ষা
+        <small>দ্বীনি ও সাধারণ শিক্ষার সহায়তা</small>
+      </div>
+      <div class="service">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2f6b50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16 11a3 3 0 1 0 0-6"/><path d="M18 20a5 5 0 0 0-3-4.6"/></svg>
+        দাওয়াহ
+        <small>বই, প্রকাশনা ও দ্বীনি আলোচনা</small>
+      </div>
+      <div class="service">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#2f6b50" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>
+        মানবসেবা
+        <small>অসহায় মানুষের সহায়তা</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="donate" class="reveal">
+  <div class="wrap">
+    <h2>ডোনেট করুন</h2>
+    <div class="dua">
+      <p>দান করলে সম্পদ কমে না, বরং আল্লাহ তায়ালা তাতে বরকত দেন। রাসূলুল্লাহ ﷺ বলেছেন, মানুষ মারা গেলে তার আমল বন্ধ হয়ে যায়, তবে তিনটি ব্যতীত: সদকায়ে জারিয়া, উপকারী ইলম, এবং নেক সন্তান যে তার জন্য দোয়া করে।</p>
+      <p class="src">— সহীহ মুসলিম</p>
+    </div>
+    <div class="donate-box">
+      <div class="donate-card">
+        <span class="pay-badge pay-bkash">bKash</span>
+        <div class="num" id="bk-num">01722-359247</div>
+        <p class="note">বিকাশ অ্যাপে গিয়ে "সেন্ড মানি" বা "পেমেন্ট" অপশনে নম্বরটি বসিয়ে দান করুন।</p>
+        <a class="btn btn-green btn-pulse" href="bkash://" style="background:#d12053;color:#fff">বিকাশ অ্যাপ খুলুন</a>
+        <button class="copy" type="button" data-copy="01722359247" data-target="bk-num">নম্বর কপি করুন</button>
+        <p class="copy-status" aria-live="polite"></p>
+      </div>
+      <div class="donate-card">
+        <span class="pay-badge pay-nagad">নগদ</span>
+        <div class="num" id="ng-num">01722-359247</div>
+        <p class="note">নগদ অ্যাপে গিয়ে "সেন্ড মানি" বা "পেমেন্ট" অপশনে নম্বরটি বসিয়ে দান করুন।</p>
+        <a class="btn btn-green btn-pulse" href="nagad://" style="background:#f7941d;color:#1a1a1a">নগদ অ্যাপ খুলুন</a>
+        <button class="copy" type="button" data-copy="01722359247" data-target="ng-num">নম্বর কপি করুন</button>
+        <p class="copy-status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="events" class="reveal">
+  <div class="wrap">
+    <h2>আমাদের ইভেন্ট</h2>
+    <div class="events">
+      <figure class="event">
+        <div class="tile">ছবি ১</div>
+        <figcaption>ইভেন্ট ১<small>অনুষ্ঠানের নাম লিখুন</small></figcaption>
+      </figure>
+      <figure class="event">
+        <div class="tile">ছবি ২</div>
+        <figcaption>ইভেন্ট ২<small>অনুষ্ঠানের নাম লিখুন</small></figcaption>
+      </figure>
+      <figure class="event">
+        <div class="tile">ছবি ৩</div>
+        <figcaption>ইভেন্ট ৩<small>অনুষ্ঠানের নাম লিখুন</small></figcaption>
+      </figure>
+      <figure class="event">
+        <div class="tile">ছবি ৪</div>
+        <figcaption>ইভেন্ট ৪<small>অনুষ্ঠানের নাম লিখুন</small></figcaption>
+      </figure>
+      <figure class="event">
+        <div class="tile">ছবি ৫</div>
+        <figcaption>ইভেন্ট ৫<small>অনুষ্ঠানের নাম লিখুন</small></figcaption>
+      </figure>
+      <figure class="event">
+        <div class="tile">ছবি ৬</div>
+        <figcaption>ইভেন্ট ৬<small>অনুষ্ঠানের নাম লিখুন</small></figcaption>
+      </figure>
+      <figure class="event">
+        <div class="tile">ছবি ৭</div>
+        <figcaption>ইভেন্ট ৭<small>অনুষ্ঠানের নাম লিখুন</small></figcaption>
+      </figure>
+      <figure class="event">
+        <div class="tile">ছবি ৮</div>
+        <figcaption>ইভেন্ট ৮<small>অনুষ্ঠানের নাম লিখুন</small></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="social" class="reveal">
+  <div class="wrap">
+    <h2>আমাদের সাথে যুক্ত হোন</h2>
+    <nav class="social" aria-label="সোশ্যাল মিডিয়া">
+      <div class="soc">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M13.3 19v-6h2l.3-2.4h-2.3V9.2c0-.7.2-1.2 1.2-1.2h1.2V5.9c-.2 0-1-.1-1.9-.1-1.9 0-3.2 1.2-3.2 3.3v1.8H8.6V13h2.1v6z" fill="#fff"/></svg>
+        <a class="soc-main" href="https://www.facebook.com/assafaafoundation" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <div class="soc">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#25D366"/><path d="M6.8 17.2l.8-2.8a5.6 5.6 0 1 1 2.2 2.1z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <a class="soc-main" href="https://wa.me/8801722359247" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <div class="soc">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="5" width="22" height="14" rx="4" fill="#FF0000"/><path d="M10 9l5 3-5 3z" fill="#fff"/></svg>
+        <a class="soc-main" href="https://youtube.com/@as-safaa-foundation" target="_blank" rel="noopener">YouTube</a>
+      </div>
+      <div class="soc">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#25D366"/><path d="M6.8 17.2l.8-2.8a5.6 5.6 0 1 1 2.2 2.1z" fill="none" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <a class="soc-main" href="https://chat.whatsapp.com/EBhCzM0vgm1EPbt1N3bFz7" target="_blank" rel="noopener">WhatsApp গ্রুপ</a>
+      </div>
+    </nav>
+  </div>
+</section>
+
+<section id="video" class="reveal">
+  <div class="wrap">
+    <h2>আমাদের ভিডিও</h2>
+    <a class="video" href="https://youtube.com/@as-safaa-foundation" target="_blank" rel="noopener">
+      <div class="video-thumb"><div class="play" aria-hidden="true"></div></div>
+      <div class="video-text">YouTube-এ সব ভিডিও দেখুন<small>আস-সাফা ফাউন্ডেশনের চ্যানেল</small></div>
+    </a>
+  </div>
+</section>
+
+<section id="gallery" class="reveal">
+  <div class="wrap">
+    <div class="folder">
+      <div class="folder-head">
+        <h2>আমাদের সব ইভেন্টের ছবি</h2>
+        <button class="btn btn-green" id="gal-toggle" aria-expanded="false" aria-controls="gal-body" style="min-height:34px;font-size:0.8rem;padding:6px 12px">সব ছবি দেখুন</button>
+      </div>
+      <div id="gal-body" hidden>
+        <div class="gallery" id="gal-grid"></div>
+        <p class="gallery-empty" id="gal-empty">এখনও কোনো ছবি যোগ করা হয়নি।</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="reveal">
+  <div class="wrap about">
+    <h2>আমাদের সম্পর্কে</h2>
+    <p>আস-সাফা ফাউন্ডেশন একটি অলাভজনক, অরাজনৈতিক ও মানবকল্যাণে নিবেদিত প্রতিষ্ঠান।</p>
+    <p>শিক্ষা, দাওয়াহ, সংস্কৃতি ও মানবসেবামূলক কার্যক্রমের মাধ্যমে সমাজে শান্তি, ঐক্য ও নৈতিক মূল্যবোধ প্রতিষ্ঠায় আমরা কাজ করি।</p>
+  </div>
+</section>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h3>আস-সাফা ফাউন্ডেশন</h3>
+        <span>সুন্নাহর আলোয় আগামীর পথ চলা</span>
+      </div>
+      <div class="foot-col">
+        <h3>দ্রুত লিংক</h3>
+        <a href="#donate">ডোনেট করুন</a>
+        <a href="#events">ইভেন্ট</a>
+        <a href="#gallery">ছবি</a>
+        <a href="#about">আমাদের সম্পর্কে</a>
+      </div>
+      <div class="foot-col">
+        <span class="label">WhatsApp</span>
+        <span class="num">+8801722-359247</span>
+        <span class="num">+8801719-206144</span>
+      </div>
+      <div class="foot-col">
+        <span class="label">বিকাশ / নগদ</span>
+        <span class="num">01722-359247</span>
+        <span class="label" style="margin-top:6px">ঠিকানা</span>
+        <span>Budai, Adarsha Bazar, Rangpur, Bangladesh - 5400</span>
+      </div>
+    </div>
+    <p class="note" style="margin-top:16px">© আস-সাফা ফাউন্ডেশন</p>
+  </div>
+</footer>
+
+<div class="pop" id="pop" hidden>
+  <div class="pop-box" role="dialog" aria-modal="true" aria-labelledby="pop-title">
+    <div class="pop-head">
+      <b id="pop-title">নিয়মিত দান</b>
+      <button class="x" type="button" id="pop-x" aria-label="বন্ধ করুন">×</button>
+    </div>
+    <h3>নিয়মিত সামান্য দানও প্রিয়</h3>
+    <div class="hadith">
+      নিয়মিত করা হয় এমন আমল আল্লাহর কাছে সবচেয়ে প্রিয়, যদিও তা অল্প হয়।
+      <span>— সহীহ বুখারী</span>
+    </div>
+    <p class="lab">কত টাকা দিতে চান?</p>
+    <div class="chips" id="chips">
+      <button class="chip" type="button" data-amt="10" aria-pressed="false">১০ টাকা</button>
+      <button class="chip" type="button" data-amt="20" aria-pressed="false">২০ টাকা</button>
+      <button class="chip" type="button" data-amt="50" aria-pressed="true">৫০ টাকা</button>
+      <button class="chip" type="button" data-amt="100" aria-pressed="false">১০০ টাকা</button>
+    </div>
+    <div class="pay-box">
+      <div class="num" id="pop-num">01722-359247</div>
+      <p class="note" id="pop-msg">বিকাশ বা নগদ অ্যাপে "সেন্ড মানি" বা "পেমেন্ট"-এ নম্বরটি বসিয়ে ৫০ টাকা পাঠান।</p>
+      <div class="pop-actions">
+        <button class="copy" type="button" data-copy="01722359247" data-target="pop-num">নম্বর কপি করুন</button>
+        <a class="btn btn-green" href="bkash://" style="background:#d12053;color:#fff">বিকাশ খুলুন</a>
+        <a class="btn btn-green" href="nagad://" style="background:#f7941d;color:#1a1a1a">নগদ খুলুন</a>
+      </div>
+      <p class="copy-status" aria-live="polite"></p>
+    </div>
+    <button class="link" type="button" id="pop-later">এখন নয়</button>
+  </div>
+</div>
+
+<script>
+// Hero slideshow. Add a photo by setting src (e.g. "images/event1.jpg"); leave src "" for a placeholder.
+const HERO_SLIDES = [
+  { src: "", title: "ইভেন্ট ১" },
+  { src: "", title: "ইভেন্ট ২" },
+  { src: "", title: "ইভেন্ট ৩" }
+];
+(function () {
+  const wrap = document.getElementById('heroSlides');
+  const dotsWrap = document.getElementById('heroDots');
+  const n = HERO_SLIDES.length;
+  if (!wrap || n === 0) return;
+  let idx = 0, timer = null, resumeTimer = null;
+  const overlay = wrap.querySelector('.hero-overlay');
+
+  HERO_SLIDES.forEach((s, i) => {
+    const slide = document.createElement('div');
+    slide.className = 'slide';
+    slide.setAttribute('aria-hidden', 'true');
+    if (s.src) {
+      const img = document.createElement('img');
+      img.src = s.src;
+      img.alt = s.title || '';
+      slide.appendChild(img);
+    } else {
+      const bg = document.createElement('div');
+      bg.className = 'slide-bg';
+      bg.textContent = 'ছবি ' + (i + 1);
+      slide.appendChild(bg);
+    }
+    wrap.insertBefore(slide, overlay);
+
+    const dot = document.createElement('button');
+    dot.className = 'dot';
+    dot.type = 'button';
+    dot.setAttribute('aria-label', 'ছবি ' + (i + 1));
+    dot.addEventListener('click', () => { show(i); restart(); });
+    dotsWrap.appendChild(dot);
+  });
+  if (n === 1) dotsWrap.hidden = true;
+
+  const slides = wrap.querySelectorAll('.slide');
+  const dots = dotsWrap.querySelectorAll('.dot');
+
+  function show(k) {
+    idx = (k + n) % n;
+    slides.forEach((el, i) => {
+      el.classList.toggle('on', i === idx);
+      el.classList.toggle('prev', i === (idx - 1 + n) % n);
+      el.setAttribute('aria-hidden', String(i !== idx));
+    });
+    dots.forEach((d, i) => d.setAttribute('aria-current', String(i === idx)));
+  }
+
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function start() { if (!reduce && n > 1) { stop(); timer = setInterval(() => show(idx + 1), 4000); } }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function restart() { stop(); start(); }
+
+  wrap.addEventListener('pointerenter', stop);
+  wrap.addEventListener('pointerleave', start);
+  wrap.addEventListener('touchstart', () => { stop(); clearTimeout(resumeTimer); }, { passive: true });
+  wrap.addEventListener('touchend', () => { clearTimeout(resumeTimer); resumeTimer = setTimeout(start, 3000); });
+
+  let x0 = null;
+  wrap.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  wrap.addEventListener('touchend', e => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    x0 = null;
+    if (Math.abs(dx) > 40) { show(dx < 0 ? idx + 1 : idx - 1); restart(); }
+  });
+
+  show(0);
+  start();
+})();
+
+// Copy number: try the clipboard, then a hidden-textarea copy, then select the number so the user can copy it.
+function flash(btn, msg) {
+  if (!btn.dataset.label) btn.dataset.label = btn.textContent;
+  btn.textContent = msg;
+  clearTimeout(btn._t);
+  btn._t = setTimeout(() => { btn.textContent = btn.dataset.label; }, 2200);
+}
+function selectEl(el) {
+  try {
+    const r = document.createRange();
+    r.selectNodeContents(el);
+    const s = window.getSelection();
+    s.removeAllRanges();
+    s.addRange(r);
+  } catch (e) {}
+}
+function legacyCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  ta.style.top = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, 99999);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+  return ok;
+}
+document.querySelectorAll('[data-copy]').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const text = btn.dataset.copy;
+    const status = btn.parentElement ? btn.parentElement.querySelector('.copy-status') : null;
+    const done = () => {
+      flash(btn, 'কপি হয়েছে');
+      if (status) status.textContent = 'নম্বরটি কপি হয়েছে। এখন অ্যাপে পেস্ট করুন।';
+    };
+    const fail = () => {
+      const target = document.getElementById(btn.dataset.target);
+      if (target) selectEl(target);
+      flash(btn, 'নম্বর সিলেক্ট হয়েছে');
+      if (status) status.textContent = 'নম্বরটি সিলেক্ট হয়েছে। কপি করতে লম্বা চাপ দিয়ে Copy বাছুন।';
+    };
+    let copied = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        copied = true;
+      }
+    } catch (e) { copied = false; }
+    if (!copied) copied = legacyCopy(text);
+    if (copied) done(); else fail();
+  });
+});
+
+// Donate reminder popup: opens 2 seconds after load, once per session.
+(function () {
+  const pop = document.getElementById('pop');
+  const chips = document.querySelectorAll('#chips .chip');
+  const msg = document.getElementById('pop-msg');
+  let closed = false;
+  try { closed = sessionStorage.getItem('donate-popup-closed') === '1'; } catch (e) {}
+
+  function pick(btn) {
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c === btn)));
+    msg.textContent = 'বিকাশ বা নগদ অ্যাপে "সেন্ড মানি" বা "পেমেন্ট"-এ নম্বরটি বসিয়ে ' + btn.dataset.amt + ' টাকা পাঠান।';
+  }
+  chips.forEach(c => c.addEventListener('click', () => pick(c)));
+
+  function close() {
+    pop.hidden = true;
+    try { sessionStorage.setItem('donate-popup-closed', '1'); } catch (e) {}
+  }
+  document.getElementById('pop-x').addEventListener('click', close);
+  document.getElementById('pop-later').addEventListener('click', close);
+  pop.addEventListener('click', e => { if (e.target === pop) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) close(); });
+
+  if (!closed) setTimeout(() => { pop.hidden = false; }, 2000);
+})();
+
+// Gallery: add photos here later.
+const GALLERY = [];
+
+const galToggle = document.getElementById('gal-toggle');
+const galBody = document.getElementById('gal-body');
+const galGrid = document.getElementById('gal-grid');
+const galEmpty = document.getElementById('gal-empty');
+galGrid.innerHTML = '';
+GALLERY.forEach(item => {
+  const img = document.createElement('img');
+  img.src = item.src;
+  img.alt = item.caption || '';
+  img.style.cssText = 'width:100%;height:auto;border-radius:10px;border:1px solid var(--line);object-fit:cover';
+  galGrid.appendChild(img);
+});
+galEmpty.hidden = GALLERY.length > 0;
+galToggle.addEventListener('click', () => {
+  const open = galBody.hidden;
+  galBody.hidden = !open;
+  galToggle.setAttribute('aria-expanded', String(open));
+  galToggle.textContent = open ? 'ছবি লুকান' : 'সব ছবি দেখুন';
+});
+</script>
